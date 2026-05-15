@@ -1,0 +1,465 @@
+{
+  "info": {
+    "_postman_id": "dad48a84-f7d1-44f9-acd1-c069a29f4f6a",
+    "name": "Pratica Hub de Leitura",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "54393037",
+    "_collection_link": "https://go.postman.co/collection/54393037-dad48a84-f7d1-44f9-acd1-c069a29f4f6a?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Exercício módulo 13",
+      "item": [
+        {
+          "name": "Listar todos os livros",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Validação do código status deve ser 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "//Validação do código correto\r",
+                  "\r",
+                  "pm.test(\"Validar que a quantidade total mostrada na página é 23\", function () {\r",
+                  "    const jsonData = pm.response.json();\r",
+                  "    pm.expect(jsonData.pagination.total).to.eql(23);\r",
+                  "});\r",
+                  "\r",
+                  "//Validação do total da paginação"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseURL}}books",
+              "host": [
+                "{{baseURL}}books"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar livros de poesia",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Validação do código status deve ser 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "//Validação do código correto\r",
+                  "\r",
+                  "pm.test(\"Validação da categória correta\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Poesia\");\r",
+                  "});\r",
+                  "\r",
+                  "//Validar a categória Poesia"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseURL}}books?category=Poesia&available=true&limit=20&offset=0&orderBy=title&order=ASC",
+              "host": [
+                "{{baseURL}}books"
+              ],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "Poesia"
+                },
+                {
+                  "key": "available",
+                  "value": "true"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                },
+                {
+                  "key": "offset",
+                  "value": "0"
+                },
+                {
+                  "key": "orderBy",
+                  "value": "title"
+                },
+                {
+                  "key": "order",
+                  "value": "ASC"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar categorias disponíveis",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Validação do código status deve ser 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "//Validação do código correto\r",
+                  "\r",
+                  "pm.test(\"Validação de nome da categoria correta\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Fantasia\");\r",
+                  "});\r",
+                  "\r",
+                  "//Validar a categória Fantasia\r",
+                  "\r",
+                  "pm.test(\"Tempo de resposta do teste menor que 100ms\", function () {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(100);\r",
+                  "});\r",
+                  "//Validar a velocidade do teste"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseURL}}books/categories",
+              "host": [
+                "{{baseURL}}books"
+              ],
+              "path": [
+                "categories"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "ADM Adicionar novo livro",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Validar status code como 201\", function () {\r",
+                  "    pm.response.to.have.status(201);\r",
+                  "});\r",
+                  "\r",
+                  "//Validação do Validação do id correto do livro novo\r",
+                  "\r",
+                  "pm.test(\"Validar quantidade disponível correta do livro\", function () {\r",
+                  "    const jsonData = pm.response.json();\r",
+                  "    pm.expect(jsonData.existingBook.available_copies).to.eql(10);\r",
+                  "});\r",
+                  "\r",
+                  "//Validação da quantidade disponivel correta"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"title\": \"O Cavaleiro dos Sete Reinos\",\r\n  \"author\": \"George R. R. Martin\",\r\n  \"description\": \"Fantasia que reune três contos que ocorrem previamente à história de As Crônicas de Gelo e Fogo\",\r\n  \"category\": \"Literatura Internacional\",\r\n  \"isbn\": \"978-85-260-1320-6\",\r\n  \"editor\": \"Editora Suma\",\r\n  \"language\": \"Português\",\r\n  \"publication_year\": 2022,\r\n  \"pages\": 422,\r\n  \"format\": \"Físico\",\r\n  \"total_copies\": 10,\r\n  \"available_copies\": 10\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseURL}}books?=",
+              "host": [
+                "{{baseURL}}books"
+              ],
+              "query": [
+                {
+                  "key": "",
+                  "value": ""
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "ADM Adicionar novo livro - cenário negativo",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Validar status code como 400\", function () {\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "\r",
+                  "//Validação do status correto\r",
+                  "\r",
+                  "pm.test(\"Validar mensagem de erro\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Já existe\");\r",
+                  "});\r",
+                  "\r",
+                  "//Validação do cenário negativo com erro de livro já existente"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"title\": \"O Cavaleiro dos Sete Reinos\",\r\n  \"author\": \"George R. R. Martin\",\r\n  \"description\": \"Fantasia que reune três contos que ocorrem previamente à história de As Crônicas de Gelo e Fogo\",\r\n  \"category\": \"Literatura Internacional\",\r\n  \"isbn\": \"978-85-260-1320-6\",\r\n  \"editor\": \"Editora Suma\",\r\n  \"language\": \"Português\",\r\n  \"publication_year\": 2022,\r\n  \"pages\": 422,\r\n  \"format\": \"Físico\",\r\n  \"total_copies\": 10,\r\n  \"available_copies\": 10\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseURL}}books?=",
+              "host": [
+                "{{baseURL}}books"
+              ],
+              "query": [
+                {
+                  "key": "",
+                  "value": ""
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "ADM Atualizar livro",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Validação do status code deve ser 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "//Validação do status code correto\r",
+                  "\r",
+                  "pm.test(\"Validação da atualização da quantidade de livros disponíveis\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"available_copies\");\r",
+                  "});\r",
+                  "\r",
+                  "//Validação de cenário positivo do teste (Happy trail)"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"title\": \"Total de cópias disponíveis atualizadas\",\r\n  \"author\": \"George R. R. Martin\",\r\n  \"description\": \"Fantasia que reune três contos que ocorrem previamente à história de As Crônicas de Gelo e Fogo\",\r\n  \"category\": \"Literatura Internacional\",\r\n  \"editor\": \"Editora Suma\",\r\n  \"language\": \"Português\",\r\n  \"publication_year\": 2022,\r\n  \"pages\": 422,\r\n  \"format\": \"Físico\",\r\n  \"total_copies\": 10,\r\n  \"available_copies\": 9\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseURL}}books/25",
+              "host": [
+                "{{baseURL}}books"
+              ],
+              "path": [
+                "25"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "ADM Atualizar livro - cenário negativo",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Validação do status code deve ser 401\", function () {\r",
+                  "    pm.response.to.have.status(401);\r",
+                  "});\r",
+                  "\r",
+                  "//Validação do status code correto\r",
+                  "\r",
+                  "pm.test(\"Validação da mensagem de erro\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Token de acesso necessário\");\r",
+                  "});\r",
+                  "\r",
+                  "//Validação de cenário negativo por conta de falta de autorização\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"title\": \"Total de cópias disponíveis atualizadas\",\r\n  \"author\": \"George R. R. Martin\",\r\n  \"description\": \"Fantasia que reune três contos que ocorrem previamente à história de As Crônicas de Gelo e Fogo\",\r\n  \"category\": \"Literatura Internacional\",\r\n  \"editor\": \"Editora Suma\",\r\n  \"language\": \"Português\",\r\n  \"publication_year\": 2022,\r\n  \"pages\": 422,\r\n  \"format\": \"Físico\",\r\n  \"total_copies\": 10,\r\n  \"available_copies\": 9\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseURL}}books/25",
+              "host": [
+                "{{baseURL}}books"
+              ],
+              "path": [
+                "25"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "ADM Deletar livro",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "//Validação do status code correto\r",
+                  "\r",
+                  "pm.test(\"Body matches string\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Livro deletado com sucesso.\");\r",
+                  "});\r",
+                  "\r",
+                  "//Validação do cenário positivo (happy trail)"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"title\": \"Total de cópias disponíveis atualizadas\",\r\n  \"author\": \"George R. R. Martin\",\r\n  \"description\": \"Fantasia que reune três contos que ocorrem previamente à história de As Crônicas de Gelo e Fogo\",\r\n  \"category\": \"Literatura Internacional\",\r\n  \"editor\": \"Editora Suma\",\r\n  \"language\": \"Português\",\r\n  \"publication_year\": 2022,\r\n  \"pages\": 422,\r\n  \"format\": \"Físico\",\r\n  \"total_copies\": 10,\r\n  \"available_copies\": 9\r\n}"
+            },
+            "url": {
+              "raw": "{{baseURL}}books/25",
+              "host": [
+                "{{baseURL}}books"
+              ],
+              "path": [
+                "25"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
